@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exports\IlmiyLoyihaAsbobuskunaExport;
 use App\Exports\IlmiyLoyihasExport;
+use App\Exports\LoyihaIjrochilarExport;
 use App\Exports\LoyihalarToMonitoringExport;
 use App\Http\Requests\StoreIlmiyLoyihaRequest;
 use App\Http\Requests\UpdateIlmiyLoyihaRequest;
@@ -493,6 +494,21 @@ class IlmiyLoyihaController extends Controller
         $fileName = 'Ilmiy_loyiha_asbobuskuna_' . now()->format('Y_m_d_H_i_s') . '.xlsx';
 
         return Excel::download(new IlmiyLoyihaAsbobuskunaExport, $fileName);
+    }
+
+    public function exportLoyihaIjrochilar()
+    {
+        set_time_limit(300);
+        ini_set('memory_limit', '1024M');
+
+        $fileName = 'loyiha-ijrochilari-' . now()->format('Ymd-His') . '.xlsx';
+
+        // Ijrochilarning shaxsiy ma'lumotlari bor: barcha tashkilotlarni faqat super-admin va Ekspert oladi,
+        // tashkilot admini o'zinikini. (int) null = 0: tashkilotsiz adminga hech narsa chiqmaydi
+        $user = auth()->user();
+        $tashkilotId = $user->hasAnyRole(['super-admin', 'Ekspert']) ? null : (int) $user->tashkilot_id;
+
+        return Excel::download(new LoyihaIjrochilarExport($tashkilotId), $fileName);
     }
 
     public function monitoring_exportilmiy()

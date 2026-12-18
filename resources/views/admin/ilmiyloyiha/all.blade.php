@@ -15,6 +15,12 @@
                     <a href="{{ route('export.ilmiy_loyiha_asbobuskuna') }}" class="button box flex items-center text-gray-700">
                         <i data-feather="file-text" class="hidden sm:block w-4 h-4 mr-2"></i> Loyiha asbob-uskuna Excel
                     </a>
+                    @role(['super-admin', 'Ekspert'])
+                    <a href="{{ route('export.loyiha_ijrochilar') }}" class="button box flex items-center text-gray-700"
+                        title="Loyihalar va ijrochilar ro'yxatini Excel'da yuklab olish">
+                        <i data-feather="download" class="w-4 h-4 mr-2"></i> Loyiha va ijrochilar Excel
+                    </a>
+                    @endrole
                 </div>
                 <div class="mt-2">
                         @include('admin.components.file_button')

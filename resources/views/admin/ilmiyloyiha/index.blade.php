@@ -9,6 +9,12 @@
         </div>
         @role('admin')
         <div class="inline-flex flex-wrap gap-0 rounded-md overflow-hidden border border-gray-300 shadow-sm">
+            <a href="{{ route('export.loyiha_ijrochilar') }}"
+                class="button border-0 border-r border-gray-300 rounded-none text-gray-700 flex items-center gap-2 px-4"
+                title="Tashkilot loyihalari va ijrochilar ro'yxatini Excel'da yuklab olish">
+                <i data-feather="download" class="w-4 h-4"></i>
+                Loyiha va ijrochilar Excel
+            </a>
             <a href="javascript:;" data-target="#ilmiyloyiha-masul-list-modal" data-toggle="modal"
                 class="button border-0 rounded-none text-gray-700 flex items-center gap-2 px-4">
                 <i data-feather="users" class="w-4 h-4"></i>
