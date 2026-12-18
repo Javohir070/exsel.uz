@@ -15,7 +15,8 @@ use PhpOffice\PhpSpreadsheet\Cell\DefaultValueBinder;
 use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
 
 /**
- * Faol loyihalar va ularning ijrochilari: har bir ijrochi alohida qatorda, loyiha ustunlari takrorlanadi.
+ * Barcha loyihalar (faol va yakunlangan) va ularning ijrochilari: har bir ijrochi alohida qatorda,
+ * loyiha ustunlari takrorlanadi.
  * Ijrochisi kiritilmagan loyiha ham bitta qator bo'lib chiqadi (ijrochi ustunlari bo'sh).
  * WithStrictNullComparison: shtat birligi 0 bo'lsa, katak bo'sh qolmay 0 yoziladi.
  */
@@ -92,7 +93,6 @@ class LoyihaIjrochilarExport extends DefaultValueBinder implements FromGenerator
         $qatorlar = DB::table('ilmiy_loyihas as l')
             ->leftJoin('loyihaijrochilars as i', 'i.ilmiy_loyiha_id', '=', 'l.id')
             ->leftJoin('tashkilots as t', 't.id', '=', 'l.tashkilot_id')
-            ->where('l.is_active', 1)
             ->when($this->tashkilotId !== null, fn ($query) => $query->where('l.tashkilot_id', $this->tashkilotId))
             ->orderBy('l.id')
             ->orderBy('i.id')
